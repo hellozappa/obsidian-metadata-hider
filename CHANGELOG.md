@@ -1,6 +1,15 @@
 # Changelog
 
-## dev
+## 1.1.0 - 2026-10-02
+
+- Modernize the plugin for Obsidian 1.13 with declarative settings definitions.
+- Replace dynamically generated CSS and global document listeners with scoped per-window controllers.
+- Add strict settings validation and migration for legacy hidden-property fields.
+- Correct empty-value handling so valid values such as unchecked checkboxes and zero are preserved.
+- Support File Properties, All Properties, and pop-out windows without applying rules to Bases.
+- Remove use of Obsidian's private command registry for automatic folding.
+- Add strict TypeScript, current ESLint rules, unit tests, CI, release validation, and provenance attestations.
+- Document the maintained fork, runtime requirements, privacy boundary, and release assets.
 
 ## 1.0.0-b1
 - [feature] support [#4](https://github.com/Benature/obsidian-metadata-hider/issues/4)

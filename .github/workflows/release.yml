@@ -1,83 +1,68 @@
 name: Release plugin
 
 on:
-    push:
-        # Sequence of patterns matched against refs/tags
-        tags:
-            - "*" # Push events to matching any tag format, i.e. 1.0, 20.15.10
+  push:
+    tags:
+      - "*"
 
-env:
-    PLUGIN_NAME: metadata-hider
+permissions:
+  attestations: write
+  contents: write
+  id-token: write
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.15.0
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify source and build
+        run: npm run check
+      - name: Validate release versions
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile } from 'node:fs/promises';
 
-        steps:
-            - uses: actions/checkout@v2
-            - name: Use Node.js
-              uses: actions/setup-node@v1
-              with:
-                  node-version: "14.x" # You might need to adjust this value to your own version
-            - name: Build
-              id: build
-              run: |
-                  npm install -g yarn
-                  yarn
-                  yarn run build --if-present
-                  mkdir ${{ env.PLUGIN_NAME }}
-                  cp main.js manifest.json styles.css ${{ env.PLUGIN_NAME }}
-                  zip -r ${{ env.PLUGIN_NAME }}.zip ${{ env.PLUGIN_NAME }}
-                  ls
-                  echo "::set-output name=tag_name::$(git tag --sort version:refname | tail -n 1)"
-            - name: Create Release
-              id: create_release
-              uses: actions/create-release@v1
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  VERSION: ${{ github.ref }}
-              with:
-                  tag_name: ${{ github.ref }}
-                  release_name: ${{ github.ref }}
-                  draft: false
-                  prerelease: ${{ contains(github.ref, 'b') && true || false }}
-            - name: Upload zip file
-              id: upload-zip
-              uses: actions/upload-release-asset@v1
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              with:
-                  upload_url: ${{ steps.create_release.outputs.upload_url }}
-                  asset_path: ./${{ env.PLUGIN_NAME }}.zip
-                  asset_name: ${{ env.PLUGIN_NAME }}-${{ steps.build.outputs.tag_name }}.zip
-                  asset_content_type: application/zip
-            - name: Upload main.js
-              id: upload-main
-              uses: actions/upload-release-asset@v1
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              with:
-                  upload_url: ${{ steps.create_release.outputs.upload_url }}
-                  asset_path: ./main.js
-                  asset_name: main.js
-                  asset_content_type: text/javascript
-            - name: Upload manifest.json
-              id: upload-manifest
-              uses: actions/upload-release-asset@v1
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              with:
-                  upload_url: ${{ steps.create_release.outputs.upload_url }}
-                  asset_path: ./manifest.json
-                  asset_name: manifest.json
-                  asset_content_type: application/json
-            - name: Upload styles.css
-              id: upload-styles
-              uses: actions/upload-release-asset@v1
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              with:
-                  upload_url: ${{ steps.create_release.outputs.upload_url }}
-                  asset_path: ./styles.css
-                  asset_name: styles.css
-                  asset_content_type: text/css
+          const manifest = JSON.parse(await readFile('manifest.json', 'utf8'));
+          const packageData = JSON.parse(await readFile('package.json', 'utf8'));
+          const versions = JSON.parse(await readFile('versions.json', 'utf8'));
+          const tag = process.env.RELEASE_TAG;
+
+          if (tag !== manifest.version) {
+            throw new Error(`Tag ${tag} does not match manifest version ${manifest.version}.`);
+          }
+          if (packageData.version !== manifest.version) {
+            throw new Error('package.json and manifest.json versions do not match.');
+          }
+          if (versions[manifest.version] !== manifest.minAppVersion) {
+            throw new Error('versions.json does not match the release manifest.');
+          }
+          NODE
+      - name: Attest release assets
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          main.js
+          manifest.json
+          styles.css
+          --verify-tag
+          --generate-notes
+          --title "$GITHUB_REF_NAME"
+

@@ -1,56 +1,90 @@
 # Metadata Hider
 
-<div align="center">
+Metadata Hider keeps Obsidian's Properties UI focused by hiding empty or explicitly selected properties.
 
-![Obsidian Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22metadata-hider%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json) ![GitHub stars](https://img.shields.io/github/stars/Benature/obsidian-metadata-hider?style=flat) ![latest download](https://img.shields.io/github/downloads/Benature/obsidian-metadata-hider/latest/total?style=plastic) 
+This repository is a maintained fork of [Benature/obsidian-metadata-hider](https://github.com/Benature/obsidian-metadata-hider). Benature remains the original author; the fork modernizes the implementation and build tooling for Obsidian 1.13 and later.
 
-[![Github release](https://img.shields.io/github/manifest-json/v/Benature/obsidian-metadata-hider?color=blue)](https://github.com/Benature/obsidian-metadata-hider/releases/latest) ![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/Benature/obsidian-metadata-hider?include_prereleases&label=BRAT%20beta)
+## Features
 
-[Click to install](https://obsidian.md/plugins?id=metadata-hider)
+- Hide empty properties in document Properties.
+- Optionally hide empty properties in the File Properties side panel.
+- Keep selected empty properties visible.
+- Hide selected properties when document Properties is inactive or at all times.
+- Hide selected properties in File Properties and All Properties.
+- Hide the entire Properties section when a configured checkbox is enabled.
+- Automatically fold document Properties when a note opens.
+- Temporarily show empty properties from the command palette.
+- Preserve and migrate settings from older releases.
+- Support Obsidian windows and pop-out documents without global CSS injection.
 
-</div>
+Metadata Hider only changes presentation. It does not modify note frontmatter or send vault data over the network.
 
-- Hide metadata property if its value is empty.
-- Keep displaying specific metadata properties even if they are empty.
-- Keep hiding specific metadata properties even if they are not empty in properties table / file properties (side dock) / all properties (side dock).
-- Show all metadata properties when inputting metadata properties, except specific properties that are set to always hidden.
+## Compatibility
 
-<!-- This plugin will automatically generate a css file in `./obsidian/snippets`, which helps you to hide specific metadata properties. -->
+- Obsidian 1.13.0 or later
+- Desktop and mobile (`isDesktopOnly: false`)
 
-## Usage
+## Install this fork
 
-Open `Settings` > `Community Plugins` > `Metadata Hider` to set which metadata properties to hide or always show.
+### BRAT
 
-## Install
+1. Install [BRAT](https://obsidian.md/plugins?id=obsidian42-brat).
+2. Choose **Add beta plugin**.
+3. Enter `https://github.com/hellozappa/obsidian-metadata-hider`.
+4. Enable **Metadata Hider** in **Settings → Community plugins**.
 
-## Install from community plugins
+The Community Plugins listing currently points to the original upstream repository, not this fork.
 
-[Click to install](https://obsidian.md/plugins?id=metadata-hider)
+### Manual installation
 
-### Install by [BRAT Plugin](https://obsidian.md/plugins?id=obsidian42-brat)
+1. Download `main.js`, `manifest.json`, and `styles.css` from a release.
+2. Copy all three files into `<vault>/.obsidian/plugins/metadata-hider/`.
+3. Reload community plugins and enable **Metadata Hider**.
 
-- First install [BRAT Plugin](https://obsidian.md/plugins?id=obsidian42-brat):
-- In BRAT Plugin, click `Add Beta plugin`
-- Enter https://github.com/Benature/obsidian-metadata-hider
-- Enable `Metadata Hider` in `Community plugins`
+## Configure
 
-### Manually install
+Open **Settings → Community plugins → Metadata Hider**.
 
-- Download latest version in [Releases](https://github.com/Benature/obsidian-metadata-hider/releases/latest)
-- Copy over `main.js`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/metadata-hider/`
-- Reload plugins in `Community plugins` and enable `Metadata Hider`
+Property names are matched case-insensitively. The “Properties that remain visible” field accepts comma- or line-separated names. Explicit hide rules take precedence over empty-property visibility.
 
-## How to build
+The default `hide` checkbox property hides the entire Properties section when enabled. Clear that setting to disable the behavior or replace it with another checkbox property name.
 
-- `git clone https://github.com/Benature/obsidian-metadata-hider` clone this repo.
-- `npm i`  install dependencies
-- `npm run dev` to start compilation in watch mode.
-- `npm run build`  to build production.
+## Commands
 
-## Support
+- **Toggle empty property visibility** — temporarily switches between showing empty properties and applying the configured empty-property rules.
 
-If you find this plugin useful and would like to support its development, you can sponsor me via [Buy Me a Coffee ☕️](https://www.buymeacoffee.com/benature), WeChat, Alipay or [AiFaDian](https://afdian.net/a/Benature-K). Any amount is welcome, thank you!
+## Development
 
-<p align="center">
-<img src="https://s2.loli.net/2024/04/01/VtX3vYLobdF6MBc.png" width="500px">
-</p>
+Requirements:
+
+- Node.js 22.12 or later
+- npm
+
+Commands:
+
+```sh
+npm ci
+npm run dev
+npm run check
+```
+
+`npm run check` runs linting, strict TypeScript checks, unit tests, and a production build. Release tags must exactly match the versions in `package.json`, `manifest.json`, and `versions.json`.
+
+## Release assets
+
+Each GitHub release publishes the three files Obsidian expects:
+
+- `main.js`
+- `manifest.json`
+- `styles.css`
+
+The release workflow verifies the source, validates version alignment, and creates build-provenance attestations before publishing.
+
+## Support the original author
+
+If Metadata Hider is useful to you, you can support Benature through [Buy Me a Coffee](https://www.buymeacoffee.com/benature).
+
+## License
+
+[MIT](LICENSE)
+

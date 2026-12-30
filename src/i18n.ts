@@ -1,77 +1,113 @@
-const EN = {
-	command: {
-		toggleShowEmptyMetadata: 'Metadata Hider: Toggle showing empty metadata properties',
-		showEmptyMetadataOn: 'Metadata Hider: showing empty metadata properties.',
-		showEmptyMetadataOff: 'Metadata Hider: hiding empty metadata properties (per settings).',
-	},
-	setting: {
-		entries: {
-			hide: {
-				tableInactive: "Hide in property table",
-				tableActive: "Always hide in property table",
-				fileProperties: "Hide in file properties (side dock)",
-				allProperties: "Hide in all properties (side dock)",
-			},
-			toggle: "Toggle",
-			addEntryToHide: "Add metadata property entry to hide",
-		},
-		autoFold: {
-			name: "Auto fold metadata properties table",
-			desc: "Auto fold when opening a note."
-		},
-		headings: {
-			hide: "Hide metadata properties",
-		},
-		notifyToggleShowEmpty: {
-			name: "Notice when toggling empty metadata visibility",
-			desc: "Show a pop-up when you use the command to show or hide empty metadata properties.",
-		},
-	}
+import { getLanguage } from 'obsidian';
 
+export interface LocaleText {
+	command: {
+		toggleShowEmptyMetadata: string;
+		showEmptyMetadataOn: string;
+		showEmptyMetadataOff: string;
+	};
+	settings: {
+		behaviorHeading: string;
+		autoFoldName: string;
+		autoFoldDesc: string;
+		hideEmptyName: string;
+		hideEmptyDesc: string;
+		hideEmptySideDockName: string;
+		hideEmptySideDockDesc: string;
+		showEmptyName: string;
+		showEmptyDesc: string;
+		notifyName: string;
+		notifyDesc: string;
+		visibilityHeading: string;
+		alwaysVisibleName: string;
+		alwaysVisibleDesc: string;
+		hideContainerName: string;
+		hideContainerDesc: string;
+		entriesHeading: string;
+		entriesEmpty: string;
+		addEntry: string;
+		unnamedEntry: string;
+		entryNamePlaceholder: string;
+		entryRequired: string;
+		tableInactive: string;
+		tableActive: string;
+		fileProperties: string;
+		allProperties: string;
+	};
 }
 
-const ZH = {
+const EN: LocaleText = {
 	command: {
-		toggleShowEmptyMetadata: 'Metadata Hider：切换是否显示空白元数据属性',
-		showEmptyMetadataOn: 'Metadata Hider：正在显示空白元数据属性。',
-		showEmptyMetadataOff: 'Metadata Hider：按设置隐藏空白元数据属性。',
+		toggleShowEmptyMetadata: 'Toggle empty property visibility',
+		showEmptyMetadataOn: 'Metadata Hider is showing empty properties.',
+		showEmptyMetadataOff: 'Metadata Hider is hiding empty properties according to its settings.',
 	},
-	setting: {
-		entries: {
-			hide: {
-				tableInactive: "在属性表格中隐藏",
-				tableActive: "总是在属性表格中隐藏",
-				fileProperties: "在文件属性中隐藏（侧边栏）",
-				allProperties: "在所有属性中隐藏（侧边栏）",
-			},
-			toggle: "开关",
-			addEntryToHide: "添加要隐藏的元数据属性条目",
-		},
-		autoFold: {
-			name: "自动折叠元数据属性表格",
-			desc: "在打开笔记时自动折叠。"
-		},
-		headings: {
-			hide: "隐藏元数据属性",
-		},
-		notifyToggleShowEmpty: {
-			name: "切换空白元数据显示时弹出提示",
-			desc: "使用命令显示或隐藏空白元数据属性时，是否显示弹窗提示。",
-		},
-	}
-}
+	settings: {
+		behaviorHeading: 'Behavior',
+		autoFoldName: 'Automatically fold document properties',
+		autoFoldDesc: 'Fold the properties section when a note opens.',
+		hideEmptyName: 'Hide empty properties',
+		hideEmptyDesc: 'Hide properties whose rendered value is empty.',
+		hideEmptySideDockName: 'Hide empty properties in File Properties',
+		hideEmptySideDockDesc: 'Apply empty-property hiding to the File Properties side panel.',
+		showEmptyName: 'Show empty properties',
+		showEmptyDesc: 'Temporarily override empty-property hiding. The command palette toggles the same setting.',
+		notifyName: 'Show a notice when toggling empty properties',
+		notifyDesc: 'Confirm whether the command is showing or hiding empty properties.',
+		visibilityHeading: 'Visibility rules',
+		alwaysVisibleName: 'Properties that remain visible',
+		alwaysVisibleDesc: 'Comma- or line-separated property names that remain visible when empty.',
+		hideContainerName: 'Property that hides the properties section',
+		hideContainerDesc: 'Hide the properties section when this checkbox property is enabled.',
+		entriesHeading: 'Properties to hide',
+		entriesEmpty: 'No property-specific hiding rules.',
+		addEntry: 'Add property rule',
+		unnamedEntry: 'Unnamed property',
+		entryNamePlaceholder: 'Property name',
+		entryRequired: 'Enter a property name before adding another rule.',
+		tableInactive: 'Hide when document properties are not being edited',
+		tableActive: 'Always hide in document properties',
+		fileProperties: 'Hide in File Properties',
+		allProperties: 'Hide in All Properties',
+	},
+};
 
+const ZH: LocaleText = {
+	command: {
+		toggleShowEmptyMetadata: '切换空白属性的可见性',
+		showEmptyMetadataOn: 'Metadata Hider 正在显示空白属性。',
+		showEmptyMetadataOff: 'Metadata Hider 正在根据设置隐藏空白属性。',
+	},
+	settings: {
+		behaviorHeading: '行为',
+		autoFoldName: '自动折叠文档属性',
+		autoFoldDesc: '打开笔记时折叠属性区域。',
+		hideEmptyName: '隐藏空白属性',
+		hideEmptyDesc: '隐藏渲染值为空的属性。',
+		hideEmptySideDockName: '在文件属性中隐藏空白属性',
+		hideEmptySideDockDesc: '将空白属性隐藏规则应用于文件属性侧边栏。',
+		showEmptyName: '显示空白属性',
+		showEmptyDesc: '临时覆盖空白属性隐藏规则；命令面板会切换同一设置。',
+		notifyName: '切换空白属性时显示通知',
+		notifyDesc: '确认命令当前是在显示还是隐藏空白属性。',
+		visibilityHeading: '可见性规则',
+		alwaysVisibleName: '始终显示的属性',
+		alwaysVisibleDesc: '使用逗号或换行分隔，即使为空也保持可见的属性名称。',
+		hideContainerName: '隐藏整个属性区域的属性',
+		hideContainerDesc: '启用此复选框属性时隐藏整个属性区域。',
+		entriesHeading: '要隐藏的属性',
+		entriesEmpty: '没有特定属性的隐藏规则。',
+		addEntry: '添加属性规则',
+		unnamedEntry: '未命名属性',
+		entryNamePlaceholder: '属性名称',
+		entryRequired: '请先输入属性名称，再添加其他规则。',
+		tableInactive: '未编辑文档属性时隐藏',
+		tableActive: '始终在文档属性中隐藏',
+		fileProperties: '在文件属性中隐藏',
+		allProperties: '在所有属性中隐藏',
+	},
+};
 
-export class Locals {
-	static get() {
-		const lang = window.localStorage.getItem("language");
-		switch (lang?.toLowerCase()) {
-			case "zh":
-				return ZH;
-			case "zh-tw":
-				return ZH;
-			default:
-				return EN;
-		}
-	}
+export function getLocaleText(): LocaleText {
+	return getLanguage().toLowerCase().startsWith('zh') ? ZH : EN;
 }
