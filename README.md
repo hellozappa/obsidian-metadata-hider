@@ -11,7 +11,7 @@ This repository is a maintained fork of [Benature/obsidian-metadata-hider](https
 - Keep selected empty properties visible.
 - Hide selected properties when document Properties is inactive or at all times.
 - Hide selected properties in File Properties and All Properties.
-- Hide the entire Properties section when a configured checkbox is enabled.
+- Hide the entire Properties section when a configured property is checked or set to the text `true`.
 - Automatically fold document Properties when a note opens.
 - Temporarily show empty properties from the command palette.
 - Preserve and migrate settings from older releases.
@@ -47,7 +47,7 @@ Open **Settings → Community plugins → Metadata Hider**.
 
 Property names are matched case-insensitively. The “Properties that remain visible” field accepts comma- or line-separated names. Explicit hide rules take precedence over empty-property visibility.
 
-The default `hide` checkbox property hides the entire Properties section when enabled. Clear that setting to disable the behavior or replace it with another checkbox property name.
+The default `hide` property hides the entire Properties section when it is checked (`hide: true`) or contains the text `true` (`hide: "true"`). Set a different property name or clear the setting to disable the rule. Use **Hide the whole section in File Properties** to control whether the rule also applies to the sidebar.
 
 ## Commands
 

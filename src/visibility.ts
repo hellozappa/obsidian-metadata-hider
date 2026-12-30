@@ -8,7 +8,7 @@ import {
 export type PropertyContext = 'document' | 'file-properties';
 
 export type PropertyValueSnapshot =
-	| { kind: 'boolean' }
+	| { kind: 'boolean'; checked: boolean }
 	| { kind: 'multi'; inputValue: string; selectedCount: number }
 	| { kind: 'scalar'; values: string[] }
 	| { kind: 'text'; value: string }
@@ -26,6 +26,7 @@ export interface VisibilityRules {
 	entries: ReadonlyMap<string, EntrySettings>;
 	hideEmptyEntry: boolean;
 	hideEmptyEntryInSideDock: boolean;
+	hideWholeTableInSideDock: boolean;
 	propertyHideAll: string;
 	showEmptyMetadataProperties: boolean;
 }
@@ -41,6 +42,7 @@ export function createVisibilityRules(settings: MetadataHiderSettings): Visibili
 		entries,
 		hideEmptyEntry: settings.hideEmptyEntry,
 		hideEmptyEntryInSideDock: settings.hideEmptyEntryInSideDock,
+		hideWholeTableInSideDock: settings.hideWholeTableInSideDock,
 		propertyHideAll: normalizePropertyKey(settings.propertyHideAll),
 		showEmptyMetadataProperties: settings.showEmptyMetadataProperties,
 	};
@@ -77,6 +79,23 @@ export function shouldHideProperty(
 	}
 
 	return input.empty;
+}
+
+export function shouldHidePropertiesSection(
+	rules: VisibilityRules,
+	context: PropertyContext,
+	key: string,
+	value: PropertyValueSnapshot,
+): boolean {
+	if (rules.propertyHideAll === '' || normalizePropertyKey(key) !== rules.propertyHideAll) {
+		return false;
+	}
+	if (context === 'file-properties' && !rules.hideWholeTableInSideDock) {
+		return false;
+	}
+
+	return (value.kind === 'boolean' && value.checked)
+		|| (value.kind === 'text' && value.value.trim().toLowerCase() === 'true');
 }
 
 export function isPropertyValueEmpty(snapshot: PropertyValueSnapshot): boolean {

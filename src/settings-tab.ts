@@ -17,6 +17,7 @@ type SettingsKey =
 	| 'autoFold'
 	| 'hideEmptyEntry'
 	| 'hideEmptyEntryInSideDock'
+	| 'hideWholeTableInSideDock'
 	| 'notifyToggleShowEmptyMetadata'
 	| 'propertiesVisible'
 	| 'propertyHideAll'
@@ -84,6 +85,11 @@ export class MetadataHiderSettingTab extends PluginSettingTab {
 						desc: text.hideContainerDesc,
 						control: { type: 'text', key: 'propertyHideAll' },
 					},
+					{
+						name: text.hideContainerSideDockName,
+						desc: text.hideContainerSideDockDesc,
+						control: { type: 'toggle', key: 'hideWholeTableInSideDock' },
+					},
 				],
 			},
 			this.createEntryList(),
@@ -108,6 +114,7 @@ export class MetadataHiderSettingTab extends PluginSettingTab {
 			case 'autoFold':
 			case 'hideEmptyEntry':
 			case 'hideEmptyEntryInSideDock':
+			case 'hideWholeTableInSideDock':
 			case 'notifyToggleShowEmptyMetadata':
 			case 'showEmptyMetadataProperties':
 				if (typeof value !== 'boolean') {
@@ -267,6 +274,7 @@ function isSettingsKey(value: string): value is SettingsKey {
 		'autoFold',
 		'hideEmptyEntry',
 		'hideEmptyEntryInSideDock',
+		'hideWholeTableInSideDock',
 		'notifyToggleShowEmptyMetadata',
 		'propertiesVisible',
 		'propertyHideAll',

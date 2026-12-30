@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultSettings } from '../src/settings';
+import { createDefaultSettings, loadSettings } from '../src/settings';
 import {
 	createVisibilityRules,
 	isPropertyValueEmpty,
+	shouldHidePropertiesSection,
 	shouldHideProperty,
 } from '../src/visibility';
 
@@ -87,9 +88,36 @@ describe('property visibility', () => {
 	});
 });
 
+describe('whole properties section visibility', () => {
+	const rules = createVisibilityRules(createDefaultSettings());
+
+	it('hides the section for the configured checked checkbox or text true', () => {
+		expect(shouldHidePropertiesSection(rules, 'document', 'hide', { kind: 'boolean', checked: true })).toBe(true);
+		expect(shouldHidePropertiesSection(rules, 'document', 'hide', { kind: 'text', value: 'true' })).toBe(true);
+	});
+
+	it('keeps the section visible for false, unrelated values, and unrelated properties', () => {
+		expect(shouldHidePropertiesSection(rules, 'document', 'hide', { kind: 'boolean', checked: false })).toBe(false);
+		for (const value of ['', 'false', 'true story', '1']) {
+			expect(shouldHidePropertiesSection(rules, 'document', 'hide', { kind: 'text', value })).toBe(false);
+		}
+		expect(shouldHidePropertiesSection(rules, 'document', 'other', { kind: 'text', value: 'true' })).toBe(false);
+	});
+
+	it('preserves the existing File Properties opt-out', () => {
+		const { settings } = loadSettings({ propertyHideAll: 'hide', hideWholeTableInSideDock: false });
+		const documentOnly = createVisibilityRules(settings);
+		const value = { kind: 'text', value: 'true' } as const;
+
+		expect(shouldHidePropertiesSection(documentOnly, 'document', 'hide', value)).toBe(true);
+		expect(shouldHidePropertiesSection(documentOnly, 'file-properties', 'hide', value)).toBe(false);
+		expect(shouldHidePropertiesSection(rules, 'file-properties', 'hide', value)).toBe(true);
+	});
+});
+
 describe('empty value detection', () => {
 	it('treats boolean properties as populated even when unchecked', () => {
-		expect(isPropertyValueEmpty({ kind: 'boolean' })).toBe(false);
+		expect(isPropertyValueEmpty({ kind: 'boolean', checked: false })).toBe(false);
 	});
 
 	it('recognizes scalar, text, and multi-select emptiness', () => {

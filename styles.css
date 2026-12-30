@@ -1,3 +1,4 @@
-.metadata-hider-is-hidden {
+.metadata-hider-is-hidden,
+.workspace-leaf-content[data-type] .metadata-container.metadata-hider-is-hidden {
 	display: none;
 }

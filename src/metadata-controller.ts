@@ -5,6 +5,7 @@ import {
 	isPropertyValueEmpty,
 	type PropertyContext,
 	type PropertyValueSnapshot,
+	shouldHidePropertiesSection,
 	shouldHideProperty,
 } from './visibility';
 
@@ -61,6 +62,7 @@ export class MetadataDocumentController {
 			container.classList.toggle(EDITING_CLASS, editing);
 
 			const rows = container.querySelectorAll<HTMLElement>('.metadata-property[data-property-key]');
+			let hideSection = false;
 			for (const row of rows) {
 				const key = row.dataset.propertyKey;
 				if (key === undefined) {
@@ -68,18 +70,17 @@ export class MetadataDocumentController {
 					continue;
 				}
 
+				const value = snapshotPropertyValue(row);
+				hideSection ||= shouldHidePropertiesSection(rules, context, key, value);
 				row.classList.toggle(HIDDEN_CLASS, shouldHideProperty(rules, {
 					context,
 					editing,
-					empty: isPropertyValueEmpty(snapshotPropertyValue(row)),
+					empty: isPropertyValueEmpty(value),
 					key,
 				}));
 			}
 
-			container.classList.toggle(
-				HIDDEN_CLASS,
-				shouldHideContainer(container, rules.propertyHideAll),
-			);
+			container.classList.toggle(HIDDEN_CLASS, hideSection);
 		}
 
 		this.refreshAllProperties(rules.entries);
@@ -151,30 +152,15 @@ function getPropertyContext(container: HTMLElement): PropertyContext {
 		: 'file-properties';
 }
 
-function shouldHideContainer(container: HTMLElement, propertyKey: string): boolean {
-	if (propertyKey.length === 0) {
-		return false;
-	}
-
-	for (const row of container.querySelectorAll<HTMLElement>('.metadata-property[data-property-key]')) {
-		if (normalizePropertyKey(row.dataset.propertyKey ?? '') !== propertyKey) {
-			continue;
-		}
-
-		return row.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked === true;
-	}
-
-	return false;
-}
-
 function snapshotPropertyValue(row: HTMLElement): PropertyValueSnapshot {
 	const value = row.querySelector<HTMLElement>('.metadata-property-value');
 	if (value === null) {
 		return { kind: 'unknown' };
 	}
 
-	if (value.querySelector<HTMLInputElement>('input[type="checkbox"]') !== null) {
-		return { kind: 'boolean' };
+	const checkbox = value.querySelector<HTMLInputElement>('input[type="checkbox"]');
+	if (checkbox !== null) {
+		return { kind: 'boolean', checked: checkbox.checked };
 	}
 
 	const multiSelect = value.querySelector<HTMLElement>('.multi-select-container');

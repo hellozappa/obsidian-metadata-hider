@@ -23,6 +23,8 @@ export interface LocaleText {
 		alwaysVisibleDesc: string;
 		hideContainerName: string;
 		hideContainerDesc: string;
+		hideContainerSideDockName: string;
+		hideContainerSideDockDesc: string;
 		entriesHeading: string;
 		entriesEmpty: string;
 		addEntry: string;
@@ -58,7 +60,9 @@ const EN: LocaleText = {
 		alwaysVisibleName: 'Properties that remain visible',
 		alwaysVisibleDesc: 'Comma- or line-separated property names that remain visible when empty.',
 		hideContainerName: 'Property that hides the properties section',
-		hideContainerDesc: 'Hide the properties section when this checkbox property is enabled.',
+		hideContainerDesc: 'Hide the properties section when this property is checked or contains the text “true”.',
+		hideContainerSideDockName: 'Hide the whole section in File Properties',
+		hideContainerSideDockDesc: 'Apply the whole-section rule to the File Properties panel as well.',
 		entriesHeading: 'Properties to hide',
 		entriesEmpty: 'No property-specific hiding rules.',
 		addEntry: 'Add property rule',
@@ -94,7 +98,9 @@ const ZH: LocaleText = {
 		alwaysVisibleName: '始终显示的属性',
 		alwaysVisibleDesc: '使用逗号或换行分隔，即使为空也保持可见的属性名称。',
 		hideContainerName: '隐藏整个属性区域的属性',
-		hideContainerDesc: '启用此复选框属性时隐藏整个属性区域。',
+		hideContainerDesc: '此属性已勾选或其文本为“true”时隐藏整个属性区域。',
+		hideContainerSideDockName: '在文件属性中隐藏整个区域',
+		hideContainerSideDockDesc: '同时将整个区域的隐藏规则应用于文件属性面板。',
 		entriesHeading: '要隐藏的属性',
 		entriesEmpty: '没有特定属性的隐藏规则。',
 		addEntry: '添加属性规则',

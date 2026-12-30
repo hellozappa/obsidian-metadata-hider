@@ -17,6 +17,7 @@ export interface MetadataHiderSettings {
 	autoFold: boolean;
 	hideEmptyEntry: boolean;
 	hideEmptyEntryInSideDock: boolean;
+	hideWholeTableInSideDock: boolean;
 	propertiesVisible: string;
 	showEmptyMetadataProperties: boolean;
 	notifyToggleShowEmptyMetadata: boolean;
@@ -38,6 +39,7 @@ export function createDefaultSettings(): MetadataHiderSettings {
 		autoFold: false,
 		hideEmptyEntry: true,
 		hideEmptyEntryInSideDock: false,
+		hideWholeTableInSideDock: true,
 		propertiesVisible: '',
 		showEmptyMetadataProperties: false,
 		notifyToggleShowEmptyMetadata: true,
@@ -98,6 +100,12 @@ export function loadSettings(raw: unknown): SettingsLoadResult {
 			raw,
 			'hideEmptyEntryInSideDock',
 			defaults.hideEmptyEntryInSideDock,
+			warnings,
+		),
+		hideWholeTableInSideDock: readBoolean(
+			raw,
+			'hideWholeTableInSideDock',
+			defaults.hideWholeTableInSideDock,
 			warnings,
 		),
 		propertiesVisible: readString(raw, 'propertiesVisible', defaults.propertiesVisible, warnings),
